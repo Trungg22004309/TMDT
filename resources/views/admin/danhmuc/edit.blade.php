@@ -9,7 +9,7 @@
     <div class="alert alert-danger">{{ $errors->first() }}</div>
 @endif
 
-<form action="{{ route('category.update',$category->id_danhmuc) }}" method="POST">
+<form action="{{ route('admin.category.update',$category->id_danhmuc) }}" method="POST">
     @csrf @method('PUT')
     <div class="form-group">
         <label for="tendanhmuc">Tên danh mục</label>
@@ -27,6 +27,8 @@
         </select>
     </div>
     <button type="submit" class="btn btn-primary">Cập nhật</button>
-    <a href="{{ route('category.index') }}" class="btn btn-secondary">Quay lại</a>
+<a href="{{ route('admin.category.index') }}" class="btn btn-secondary">
+    Quay lại
+</a>
 </form>
 @endsection

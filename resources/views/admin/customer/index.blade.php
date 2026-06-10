@@ -28,10 +28,36 @@
                         <td>{{ $customer->email }}</td>
                         <td>{{ $customer->dienthoai }}</td>
                         <td>{{ $customer->diachi }}</td>
-                        <td>{{ $customer->phanquyen }}</td>
                         <td>
-                            <a href="{{ route('admin.customer.edit',$customer->user_id) }}" class="btn btn-sm btn-warning">Sửa</a>
-                            <form action="{{ route('admin.customer.destroy',$customer->user_id) }}" method="POST" style="display:inline-block">
+                            @if($customer->phanquyen == 1)
+                                <span class="badge badge-danger">Admin</span>
+                            @elseif($customer->phanquyen == 2)
+                                <span class="badge badge-warning">Nhân viên</span>
+                            @else
+                                <span class="badge badge-success">User</span>
+                            @endif
+                        </td>
+                        <td>
+                            @if($customer->trangthai == 1)
+                                <span class="badge badge-success">Hoạt động</span>
+                            @else
+                                <span class="badge badge-secondary">Đã khóa</span>
+                            @endif
+                        </td>
+                        <td>
+                            <a href="{{ route('admin.customer.edit', $customer->user_id) }}"
+                                class="btn btn-sm btn-warning">Sửa</a>
+                            <form action="{{ route('admin.customer.toggle-status', $customer->user_id) }}" method="POST"
+                                style="display:inline-block">
+                                @csrf
+
+                                <button type="submit"
+                                    class="btn btn-sm {{ $customer->trangthai ? 'btn-secondary' : 'btn-success' }}">
+                                    {{ $customer->trangthai ? 'Khóa' : 'Mở khóa' }}
+                                </button>
+                            </form>
+                            <form action="{{ route('admin.customer.destroy', $customer->user_id) }}" method="POST"
+                                style="display:inline-block">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-sm btn-danger">Xóa</button>

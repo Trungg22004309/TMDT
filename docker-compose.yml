@@ -37,6 +37,20 @@ services:
       - app
     networks:
       - laravel
+  modsecurity:
+    image: owasp/modsecurity-crs:nginx
+    container_name: modsecurity-crs
+    ports:
+      - "8080:8080"
+    environment:
+      BACKEND: http://nginx
+    volumes:
+      - ./logs:/var/log/nginx
+    restart: unless-stopped
+    depends_on:
+      - nginx
+    networks:
+      - laravel
 
 volumes:
   mysql_data:

@@ -22,6 +22,7 @@ class Review extends Model
         'sosao',
         'noidung',
         'ngaydanhgia',
+        'trangthai'
     ];
 
     // Quan hệ tới sản phẩm
@@ -36,3 +37,4 @@ class Review extends Model
         return $this->belongsTo(User::class, 'user_id', 'user_id');
     }
 }
+

@@ -30,7 +30,7 @@ class CategoryController extends Controller
 
         Category::create($request->only(['tendanhmuc','hadanhmuc','tinhtrang2']));
 
-        return redirect()->route('category.index')->with('success','Thêm danh mục thành công');
+        return redirect()->route('admin.category.index')->with('success','Thêm danh mục thành công');
     }
 
     // Form sửa
@@ -60,6 +60,6 @@ class CategoryController extends Controller
         $category = Category::findOrFail($id);
         $category->delete();
     
-        return redirect()->route('category.index')->with('success','Xóa danh mục thành công');
+        return redirect()->route('admin.category.index')->with('success','Xóa danh mục thành công');
     }
 }

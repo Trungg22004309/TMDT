@@ -8,7 +8,173 @@
   <link rel="stylesheet" href="{{ asset('js/app.js') }}">
   <link rel="stylesheet" href="{{ asset('js/cart.js') }}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
- 
+ <style>
+ .user-dropdown{
+    position: relative;
+}
+
+.user-btn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    background:#fff;
+    border:1px solid #e5e5e5;
+    border-radius:30px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.user-btn:hover{
+    background:#f8f8f8;
+    border-color:#005A9E;
+}
+
+.user-btn i:first-child{
+    font-size:18px;
+}
+
+.dropdown-menu{
+    position:absolute;
+    top:55px;
+    right:0;
+
+    width:240px;
+
+    background:#fff;
+    border-radius:12px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+    overflow:hidden;
+
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(10px);
+
+    transition:.25s ease;
+
+    z-index:9999;
+}
+
+.dropdown-menu.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+.dropdown-menu a,
+.dropdown-menu button{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    width:100%;
+
+    padding:14px 18px;
+
+    text-decoration:none;
+    color:#333;
+
+    font-size:15px;
+    font-weight:500;
+
+    background:none;
+    border:none;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.dropdown-menu a:hover{
+    background:#f4f8fc;
+    color:#005A9E;
+    padding-left:24px;
+}
+
+.dropdown-menu button:hover{
+    background:#fff1f1;
+    color:#dc3545;
+    padding-left:24px;
+}
+
+.dropdown-menu form{
+    margin:0;
+}
+
+.dropdown-menu a i,
+.dropdown-menu button i{
+    width:18px;
+    text-align:center;
+}
+
+.dropdown-menu::before{
+    content:'';
+
+    position:absolute;
+
+    top:-8px;
+    right:20px;
+
+    width:16px;
+    height:16px;
+
+    background:white;
+
+    transform:rotate(45deg);
+
+    box-shadow:-2px -2px 5px rgba(0,0,0,.03);
+}
+
+/* CSS Thông báo */
+.toast-message{
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 99999;
+
+    min-width: 320px;
+    max-width: 450px;
+
+    padding: 15px 20px;
+    border-radius: 12px;
+
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+
+    animation: slideIn .4s ease;
+}
+
+.success-toast{
+    background: #16a34a;
+}
+
+.error-toast{
+    background: #dc2626;
+}
+
+@keyframes slideIn{
+    from{
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to{
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+ </style>
 </head>
 
 <body>
@@ -28,15 +194,38 @@
         <li><a href="#" id="open-cart"><i class="fa fa-shopping-cart"></i></a></li>
 
         @auth
-          <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button type="submit"><i class="fa fa-sign-out"></i></button>
-          </form>
-          {{-- Link lịch sử đơn hàng --}}
-          <a href="{{ route('orders.history') }}"><i class="fa fa-list"></i></a>
-        @else
-          <a href="{{ route('login') }}"><i class="fa fa-user"></i></a>
-        @endauth
+        <div class="user-dropdown">
+    <button type="button" class="user-btn" id="userBtn">
+        <i class="fa fa-user"></i>
+        <i class="fa fa-chevron-down"></i>
+    </button>
+
+    <div class="dropdown-menu" id="userMenu">
+
+<a href="{{ route('profile') }}">
+    <i class="fa fa-user-circle"></i>
+    Hồ sơ cá nhân
+</a>
+
+<a href="{{ route('orders.history') }}">
+    <i class="fa fa-clock-rotate-left"></i>
+    Lịch sử đơn hàng
+</a>
+
+<form action="{{ route('logout') }}" method="POST">
+    @csrf
+    <button type="submit">
+        <i class="fa fa-right-from-bracket"></i>
+        Đăng xuất
+    </button>
+</form>
+
+</div>
+@else
+<a href="{{ route('login') }}">
+    <i class="fa fa-user"></i>
+</a>
+@endauth
       </div>
     </div>
   </header>
@@ -65,7 +254,20 @@
 <li><a href="{{ route('frontend.category.show', 9) }}">APPLEWATCH</a></li>
 
   </nav>
+  
+  @if(session('success'))
+    <div class="toast-message success-toast">
+        <i class="fa fa-circle-check"></i>
+        {{ session('success') }}
+    </div>
+@endif
 
+@if(session('error'))
+    <div class="toast-message error-toast">
+        <i class="fa fa-circle-xmark"></i>
+        {{ session('error') }}
+    </div>
+@endif
   <main>
     @yield('content')
   </main>
@@ -145,7 +347,53 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 
 </script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
 
+    const userBtn = document.getElementById('userBtn');
+    const userMenu = document.getElementById('userMenu');
+
+    if(userBtn && userMenu){
+
+        userBtn.addEventListener('click', function(e){
+            e.stopPropagation();
+            userMenu.classList.toggle('show');
+        });
+
+        document.addEventListener('click', function(e){
+
+            if(
+                !userBtn.contains(e.target) &&
+                !userMenu.contains(e.target)
+            ){
+                userMenu.classList.remove('show');
+            }
+
+        });
+
+    }
+
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+
+    const toast = document.querySelector('.toast-message');
+
+    if(toast){
+        setTimeout(() => {
+            toast.style.transition = 'all .4s';
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateX(100%)';
+
+            setTimeout(() => {
+                toast.remove();
+            },400);
+        },3000);
+    }
+
+});
+</script>
 </body>
 
 </html>

@@ -3,7 +3,9 @@
 @section('title','Sửa đơn hàng')
 
 @section('content')
-<h1 class="h3 mb-4 text-gray-800">Sửa đơn hàng #{{ $order->id_donhang }}</h1>
+<h1 class="h3 mb-4 text-gray-800">
+    Cập nhật đơn hàng #{{ $order->id }}
+</h1>
 
 <form action="{{ route('admin.order.update',['order'=>$order->id]) }}" method="POST">
     @csrf @method('PUT')
@@ -11,9 +13,21 @@
     <div class="form-group">
         <label for="trangthai">Trạng thái</label>
         <select name="trangthai" class="form-control">
-            <option value="0" {{ $order->trangthai == 0 ? 'selected' : '' }}>Đang xử lý</option>
-            <option value="1" {{ $order->trangthai == 1 ? 'selected' : '' }}>Hoàn thành</option>
-            <option value="2" {{ $order->trangthai == 2 ? 'selected' : '' }}>Đã hủy</option>
+            <option value="0" {{ $order->trangthai == 0 ? 'selected' : '' }}>
+                Chờ xác nhận
+            </option>
+
+            <option value="1" {{ $order->trangthai == 1 ? 'selected' : '' }}>
+                Đang giao hàng
+            </option>
+
+            <option value="2" {{ $order->trangthai == 2 ? 'selected' : '' }}>
+                Hoàn thành
+            </option>
+
+            <option value="3" {{ $order->trangthai == 3 ? 'selected' : '' }}>
+                Đã hủy
+            </option>
         </select>
     </div>
 

@@ -33,9 +33,18 @@
             <div class="form-group">
                 <label for="phanquyen">Phân quyền</label>
                 <select name="phanquyen" class="form-control">
-                    <option value="0" {{ $customer->phanquyen == 0 ? 'selected' : '' }}>User</option>
-                    <option value="1" {{ $customer->phanquyen == 1 ? 'selected' : '' }}>Admin</option>
-                </select>
+    <option value="0" {{ $customer->phanquyen == 0 ? 'selected' : '' }}>
+        User
+    </option>
+
+    <option value="1" {{ $customer->phanquyen == 1 ? 'selected' : '' }}>
+        Admin
+    </option>
+
+    <option value="2" {{ $customer->phanquyen == 2 ? 'selected' : '' }}>
+        Nhân viên
+    </option>
+</select>
             </div>
 
             <button type="submit" class="btn btn-success">Cập nhật</button>

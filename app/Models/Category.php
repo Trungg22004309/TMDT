@@ -3,9 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
+use App\Traits\LogsActivity; 
 class Category extends Model
 {
+    use LogsActivity;
     protected $table = 'tbl_danhmuc';
     protected $primaryKey = 'id_danhmuc';
     public $timestamps = false;
@@ -17,4 +18,6 @@ class Category extends Model
         return $this->hasMany(Product::class,'id_danhmuc');
     }
 }
+
+
 

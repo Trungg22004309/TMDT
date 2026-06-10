@@ -3,18 +3,31 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\LogsActivity; 
 
 class Order extends Model
 {
+    use LogsActivity;
     protected $table = 'tbl_donhang';
     protected $primaryKey = 'id';   // KHÓA CHÍNH LÀ id
 
     public $timestamps = false;
 
     protected $fillable = [
-        'hoten','sdt','diachi','tongtien','trangthai','ngaydat',
-        'ghichu','mavandon'
+        'user_id',
+        'hoten',
+        'sdt',
+        'diachi',
+        'tongtien',
+        'trangthai',
+        'ngaydat',
+        'hinhthucthanhtoan',
+        'ghichu',
+        'mavandon',
+        'magiamgia',
+        'sotiengiam'
     ];
+
 
     public function getRouteKeyName()
     {

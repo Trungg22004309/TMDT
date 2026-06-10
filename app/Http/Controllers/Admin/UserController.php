@@ -29,7 +29,7 @@ class UserController extends Controller
             'email' => 'required|email|unique:tbl_dangky,email',
             'dienthoai' => 'nullable|string|max:20',
             'diachi' => 'nullable|string|max:255',
-            'phanquyen' => 'required|in:0,1',
+            'phanquyen' => 'required|in:0,1,2',
         ]);
 
         User::create($request->only(['tenkhachhang','email','matkhau','diachi','dienthoai','phanquyen']));
@@ -59,7 +59,7 @@ class UserController extends Controller
             'email' => 'required|email|unique:tbl_dangky,email,'.$id.',user_id',
             'dienthoai' => 'nullable|string|max:20',
             'diachi' => 'nullable|string|max:255',
-            'phanquyen' => 'required|in:0,1',
+            'phanquyen' => 'required|in:0,1,2',
         ]);
 
         $customer = User::findOrFail($id);
@@ -74,5 +74,17 @@ class UserController extends Controller
         User::findOrFail($id)->delete();
         return redirect()->route('customer.index')->with('success','Xóa khách hàng thành công');
     }
+    public function toggleStatus($id)
+{
+    $customer = User::findOrFail($id);
+
+    $customer->trangthai = !$customer->trangthai;
+
+    $customer->save();
+
+    return redirect()
+        ->route('admin.customer.index')
+        ->with('success','Cập nhật trạng thái thành công');
+}
 }
 

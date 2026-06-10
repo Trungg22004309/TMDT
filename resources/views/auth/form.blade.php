@@ -104,10 +104,35 @@ body, html {
   border: 1px solid #4e473a;
 }
 .swal2-title { color: #f7c873 !important; }
+
+.password-note{
+    display:block;
+    margin-top:8px;
+    font-size:13px;
+    color:#666;
+    margin-bottom:8px;
+}
+.password-checklist{
+    margin-top:10px;
+    font-size:13px;
+}
+
+.password-checklist p{
+    margin:4px 0;
+    color:#dc3545;
+}
+
+.password-checklist p.valid{
+    color:#28a745;
+}
   </style>
 </head>
 <body>
-
+@if ($errors->has('email'))
+    <div style="color: red; font-weight: bold; margin-bottom: 10px;">
+        {{ $errors->first('email') }}
+    </div>
+@endif
 <div class="container" id="formWrapper">
   {{-- Form Đăng nhập --}}
   <div class="form-container login-form">
@@ -139,12 +164,34 @@ body, html {
       <input type="tel" name="dienthoai" placeholder="Số điện thoại..." required>
       <input type="text" name="diachi" placeholder="Địa chỉ..." required>
       <div class="input-group">
-        <input type="password" name="password" id="register-pass" placeholder="Mật khẩu..." required>
-        <i class="fa fa-eye toggle-password" onclick="togglePassword('register-pass', this)"></i>
-      </div>
-      <div class="input-group">
-        <input type="password" name="password_confirmation" placeholder="Xác nhận mật khẩu..." required>
-      </div>
+    <input type="password"
+           name="password"
+           id="register-pass"
+           placeholder="Mật khẩu..."
+           required>
+
+    <i class="fa fa-eye toggle-password"
+       onclick="togglePassword('register-pass', this)">
+    </i>
+</div>
+
+<small class="password-note">
+    Mật khẩu tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.
+</small>
+
+<div class="input-group mt-2">
+    <input type="password"
+           name="password_confirmation"
+           id="confirm-pass"
+           placeholder="Nhập lại mật khẩu..."
+           required>
+
+    <i class="fa fa-eye toggle-password"
+       onclick="togglePassword('confirm-pass', this)">
+    </i>
+</div>
+
+
       <button type="submit">Đăng ký</button>
     </form>
   </div>

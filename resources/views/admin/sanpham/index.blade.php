@@ -4,45 +4,155 @@
 
 @section('content')
 
-<div class="d-flex justify-content-between mb-3">
-    <h1 class="h3 text-gray-800">Danh sách sản phẩm</h1>
-    <a href="{{ route('admin.product.create') }}" class="btn btn-primary">+ Thêm sản phẩm</a>
-</div>
+<div class="container-fluid">
 
-@if(session('success'))
-    <div class="alert alert-success">{{ session('success') }}</div>
-@endif
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-<table class="table table-bordered" id="dataTable">
+        <h1 class="h3 text-gray-800">
+            Danh sách sản phẩm
+        </h1>
+
+        <a href="{{ route('admin.product.create') }}"
+           class="btn btn-primary">
+
+            + Thêm sản phẩm
+
+        </a>
+
+    </div>
+
+    @if(session('success'))
+
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+
+    @endif
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered" id="dataTable">
     <thead>
         <tr>
-            <th>ID</th>
+            <th>STT</th>
+            <th>Ảnh</th>
+            <th>Mã SP</th>
             <th>Tên sản phẩm</th>
             <th>Danh mục</th>
             <th>Thương hiệu</th>
             <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Trạng thái</th>
             <th>Hành động</th>
         </tr>
     </thead>
+
     <tbody>
+
         @foreach($products as $product)
+
         <tr>
-            <td>{{ $product->id_sanpham }}</td>
-            <td>{{ $product->tensanpham }}</td>
-            <td>{{ $product->category->tendanhmuc ?? '' }}</td>
-            <td>{{ $product->brand->tenthuonghieu ?? '' }}</td>
-            <td>{{ number_format($product->giasanpham,0,',','.') }} đ</td>
+
+            <td>{{ $loop->iteration }}</td>
+
             <td>
-                <a href="{{ route('admin.product.edit',$product->id_sanpham) }}" class="btn btn-sm btn-warning">Sửa</a>
-                <form action="{{ route('admin.product.destroy',$product->id_sanpham) }}" method="POST" style="display:inline-block">
+                @if($product->hinhanh)
+                    <img
+                        src="{{ asset('uploadssp/'.$product->hinhanh) }}"
+                        width="70">
+                @endif
+            </td>
+
+            <td>{{ $product->masanpham }}</td>
+
+            <td>{{ $product->tensanpham }}</td>
+
+            <td>{{ $product->category->tendanhmuc ?? '' }}</td>
+
+            <td>{{ $product->brand->tenthuonghieu ?? '' }}</td>
+
+            <td>
+                {{ number_format($product->giasanpham) }} VNĐ
+            </td>
+
+            <td>{{ $product->soluong }}</td>
+
+            <td>
+                @if($product->tinhtrang == 1)
+                    <span class="badge badge-success">
+                        Hiển thị
+                    </span>
+                @else
+                    <span class="badge badge-danger">
+                        Ẩn
+                    </span>
+                @endif
+            </td>
+
+            <td>
+
+                <a href="{{ route('admin.product.edit',$product->id_sanpham) }}"
+                    class="btn btn-warning btn-sm">
+                    Sửa
+                </a>
+
+                <form
+                    action="{{ route('admin.product.destroy',$product->id_sanpham) }}"
+                    method="POST"
+                    style="display:inline-block">
+
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger btn-sm"
+                        onclick="return confirm('Xóa sản phẩm này?')">
+
+                        Xóa
+
+                    </button>
+
                 </form>
+
             </td>
+
         </tr>
+
         @endforeach
+
     </tbody>
 </table>
+            </div>
 
+        </div>
+
+    </div>
+
+</div>
+@push('scripts')
+<script>
+    $(document).ready(function () {
+        $('#dataTable').DataTable({
+            pageLength: 10,
+            ordering: true,
+            searching: true,
+            responsive: true,
+            language: {
+                lengthMenu: "Hiển thị _MENU_ dòng",
+                search: "Tìm kiếm:",
+                info: "Hiển thị _START_ đến _END_ của _TOTAL_ sản phẩm",
+                paginate: {
+                    previous: "Trước",
+                    next: "Sau"
+                }
+            }
+        });
+    });
+</script>
+@endpush
 @endsection

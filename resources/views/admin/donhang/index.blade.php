@@ -12,32 +12,79 @@
     <table class="table table-bordered" id="dataTable">
         <thead>
             <tr>
-                <th>ID</th>
+                <th>STT</th>
                 <th>Khách hàng</th>
                 <th>Tổng tiền</th>
+                <th>Mã giảm giá</th>
+                <th>Giảm giá</th>
                 <th>Ngày đặt</th>
                 <th>Trạng thái</th>
                 <th>Hành động</th>
             </tr>
         </thead>
+
         <tbody>
             @foreach($orders as $order)
                 <tr>
-                    <td>{{ $order->id_donhang }}</td>
+                    <td>{{ $loop->iteration }}</td>
+
                     <td>{{ $order->customer->tenkhachhang ?? '' }}</td>
+
                     <td>{{ number_format($order->tongtien) }} VNĐ</td>
+
+                    {{-- MÃ GIẢM GIÁ --}}
+                    <td>
+                        {{ $order->magiamgia ?? 'Không dùng' }}
+                    </td>
+
+                    {{-- SỐ TIỀN GIẢM --}}
+                    <td>
+                        {{ number_format($order->sotiengiam ?? 0) }} VNĐ
+                    </td>
+
                     <td>{{ $order->ngaydat }}</td>
-                    <td>{{ $order->trangthai == 1 ? 'Hoàn thành' : 'Đang xử lý' }}</td>
+
+                    <td>
+                        @switch($order->trangthai)
+                            @case(0)
+                                Chờ xác nhận
+                                @break
+
+                            @case(1)
+                                Đang giao hàng
+                                @break
+
+                            @case(2)
+                                Hoàn thành
+                                @break
+
+                            @case(3)
+                                Đã hủy
+                                @break
+                        @endswitch
+                    </td>
+
                     <td>
                         <a href="{{ route('admin.order.show', $order) }}" class="btn btn-sm btn-info">Xem</a>
-                        <a href="{{ route('admin.order.edit', $order) }}" class="btn btn-sm btn-warning">Sửa</a>
-                        <form action="{{ route('admin.order.destroy', $order) }}" method="POST">
 
+                        <a href="{{ route('admin.order.edit', $order) }}" class="btn btn-sm btn-warning">Sửa</a>
+
+                        <a href="{{ route('admin.order.print', $order->id) }}"
+                           class="btn btn-sm btn-secondary"
+                           target="_blank">
+                            In
+                        </a>
+
+                        <form action="{{ route('admin.order.destroy', $order) }}" method="POST">
                             @csrf @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-danger"
-                                onclick="return confirm('Xóa đơn hàng này?')">Xóa</button>
+                            <button type="submit"
+                                class="btn btn-sm btn-danger"
+                                onclick="return confirm('Xóa đơn hàng này?')">
+                                Xóa
+                            </button>
                         </form>
                     </td>
+
                 </tr>
             @endforeach
         </tbody>
@@ -45,9 +92,9 @@
 @endsection
 
 @push('scripts')
-    <script>
-        $(document).ready(function () {
-            $('#dataTable').DataTable();
-        });
-    </script>
+<script>
+    $(document).ready(function () {
+        $('#dataTable').DataTable();
+    });
+</script>
 @endpush

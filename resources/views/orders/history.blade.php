@@ -47,8 +47,8 @@
     @forelse($orders as $order)
         @php
             $progress_width = '0%';
-            if ($order->trangthai == 1) $progress_width = '50%';
-            if ($order->trangthai == 2) $progress_width = '100%';
+            if ($order->trangthai == 1) $progress_width = '42%';
+            if ($order->trangthai == 2) $progress_width = '90%';
         @endphp
 
         <div class="order-card">

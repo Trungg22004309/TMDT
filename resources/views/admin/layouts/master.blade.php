@@ -6,6 +6,25 @@
     <link href="{{ asset('vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/sb-admin-2.min.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/datatables/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
+    <style>
+        .sidebar-heading{
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+.sidebar .nav-item .nav-link{
+    transition:.25s;
+}
+
+.sidebar .nav-item .nav-link:hover{
+    padding-left:1.4rem;
+}
+
+.sidebar .nav-item.active{
+    background:rgba(255,255,255,.12);
+    border-left:4px solid #fff;
+}
+    </style>
 </head>
 <body id="page-top">
 

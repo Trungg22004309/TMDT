@@ -194,6 +194,21 @@ slider.style.cursor = "grab";
   {{ $products->links('vendor.pagination.dots') }}
 
 </section>
+<section class="new-arrival" style="background-color: #fafafa; padding: 40px 0; margin-top: 20px; border-top: 2px solid #eee;">
+  <h2 style="color: #d9a441;">DANH CHO BẠN HÔM NAY</h2>
+  <div class="product-container">
+    @foreach($recommendedProducts as $product)
+      <div class="product-card">
+        <a href="{{ route('product.show', $product->id_sanpham) }}">
+          <img src="{{ asset('uploadssp/' . $product->hinhanh) }}">
+        </a>
+        <p class="msp">{{ $product->masanpham }}</p>
+        <p class="name">{{ $product->tensanpham }}</p>
+        <p class="price">{{ number_format($product->giasanpham, 0, ',', '.') }} VND</p>
+      </div>
+    @endforeach
+  </div>
+</section>
 
 <section class="product-categories">
   <h2>DANH MỤC NỔI BẬT</h2>
@@ -228,5 +243,8 @@ slider.style.cursor = "grab";
     </div>
   </div>
 </section>
+
+
+
 
 @endsection

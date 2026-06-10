@@ -4,14 +4,20 @@ namespace App\Models;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use App\Traits\LogsActivity;  
 
 class User extends Authenticatable
 {
+    use LogsActivity;
     use HasApiTokens, Notifiable;
+
     protected $primaryKey = 'user_id';
     public $incrementing = true;
     protected $keyType = 'int';
-    
+    public function getAuthIdentifierName()
+    {
+        return 'user_id';
+    }
     public function getAuthPassword()
     {
         return $this->matkhau;
@@ -20,7 +26,13 @@ class User extends Authenticatable
     public $timestamps = false;
 
     protected $fillable = [
-        'tenkhachhang','email','matkhau','diachi','dienthoai','phanquyen'
+        'tenkhachhang',
+        'email',
+        'matkhau',
+        'diachi',
+        'dienthoai',
+        'phanquyen',
+        'trangthai'
     ];
 
     protected $hidden = ['matkhau','remember_token'];

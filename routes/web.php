@@ -15,8 +15,10 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\StatisticsController;
+use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\ReviewController;
 
 
@@ -29,6 +31,9 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Sản phẩm
 Route::get('/product/{id}', [ProductController::class, 'show'])->name('product.show');
+Route::get('/test-error', function () {
+    $x = 1 / 0; // ❌ lỗi chia 0
+});
 
 // Danh mục (frontend)
 Route::get('/category/{id}', [CategoryController::class, 'show'])->name('frontend.category.show');
@@ -69,6 +74,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/orders/history', [OrderController::class, 'history'])->name('orders.history');
     Route::post('/orders/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
+    Route::get('/profile', [AuthController::class, 'profile'])->name('profile');
+    Route::put('/profile', [AuthController::class, 'updateProfile'])->name('profile.update');
 });
 
 // Tìm kiếm
@@ -86,4 +93,57 @@ Route::prefix('admin')->middleware(['auth','admin'])->group(function () {
     Route::resource('customer', UserController::class)->names('admin.customer');
 
     Route::get('statistics', [StatisticsController::class, 'index'])->name('admin.statistics.index');
+    Route::post(
+        '/admin/customer/{id}/toggle-status',
+        [UserController::class,'toggleStatus']
+    )->name('admin.customer.toggle-status');
+    Route::get(
+        '/admin/order/{id}/print',
+        [App\Http\Controllers\Admin\OrderController::class,'print']
+    )->name('admin.order.print');
+    Route::get('/review',[AdminReviewController::class,'index'])
+    ->name('admin.review.index');
+
+Route::post('/review/{id}/approve',[AdminReviewController::class,'approve'])
+    ->name('admin.review.approve');
+
+Route::delete('/review/{id}',[AdminReviewController::class,'destroy'])
+    ->name('admin.review.destroy');
+    Route::resource('coupon', CouponController::class)
+    ->names('admin.coupon');
+    Route::post(
+        '/coupon/{id}/toggle-status',
+        [CouponController::class,'toggleStatus']
+    )->name('admin.coupon.toggle-status');
+//     Route::get(
+//     'statistics/customer-revenue',
+//     [StatisticsController::class,'customerRevenue']
+// )->name('admin.statistics.customer-revenue');
+
+
+
+ Route::get(
+        '/customer-revenue',
+        [StatisticsController::class,'customerRevenue']
+    )->name('admin.statistics.customer');
+
+//     Route::get(
+//         '/product-revenue',
+//         [StatisticsController::class,'productRevenue']
+//     )->name('admin.statistics.product');
+
+//     Route::get(
+//         '/revenue-month',
+//         [StatisticsController::class,'revenueByMonth']
+//     )->name('admin.statistics.month');
+
+//     Route::get(
+//         '/revenue-quarter',
+//         [StatisticsController::class,'revenueByQuarter']
+//     )->name('admin.statistics.quarter');
+
+//     Route::get(
+//         '/revenue-year',
+//         [StatisticsController::class,'revenueByYear']
+//     )->name('admin.statistics.year');
 });
